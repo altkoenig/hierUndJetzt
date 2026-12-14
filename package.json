@@ -1,0 +1,27 @@
+{
+  "name": "petrinet-repository",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "packages/core",
+    "packages/store",
+    "packages/mcp-server"
+  ],
+  "scripts": {
+    "build": "tsc -b",
+    "clean": "tsc -b --clean",
+    "test": "vitest run",
+    "typecheck": "tsc -b --pretty",
+    "mcp": "node packages/mcp-server/dist/main.js",
+    "mcp:http": "node packages/mcp-server/dist/main.js --transport http",
+    "migrate": "node packages/store/dist/cli-migrate.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.5",
+    "typescript": "^5.9.3",
+    "vitest": "^4.1.12"
+  }
+}

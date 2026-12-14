@@ -3,7 +3,8 @@ import type { AddressInfo } from 'node:net';
 import { Client } from '@modelcontextprotocol/sdk/client/index.js';
 import { InMemoryTransport } from '@modelcontextprotocol/sdk/inMemory.js';
 import { StreamableHTTPClientTransport } from '@modelcontextprotocol/sdk/client/streamableHttp.js';
-import { openStore, type Store } from '@petrinet/store';
+import type { Store } from '@petrinet/store';
+import { openTestStore } from '../../../test-support/test-store.js';
 import { createServer } from '../src/server.js';
 import { startHttpServer } from '../src/http.js';
 
@@ -11,7 +12,7 @@ let store: Store;
 let client: Client;
 
 beforeAll(async () => {
-  store = await openStore({ pgliteDir: 'memory' });
+  store = await openTestStore();
   const [a, b] = InMemoryTransport.createLinkedPair();
   await createServer(store).connect(a);
   client = new Client({ name: 'test', version: '1' });

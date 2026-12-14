@@ -1,10 +1,11 @@
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { PetriNetError } from '@petrinet/core';
-import { openStore, type Store } from '../src/index.js';
+import type { Store } from '../src/index.js';
+import { openTestStore } from '../../../test-support/test-store.js';
 
 let store: Store;
 beforeAll(async () => {
-  store = await openStore({ pgliteDir: 'memory' });
+  store = await openTestStore();
 });
 afterAll(async () => store.close());
 

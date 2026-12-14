@@ -14,7 +14,8 @@
     "typecheck": "tsc -b --pretty",
     "mcp": "node packages/mcp-server/dist/main.js",
     "mcp:http": "node packages/mcp-server/dist/main.js --transport http",
-    "migrate": "node packages/store/dist/cli-migrate.js"
+    "migrate": "node packages/store/dist/cli-migrate.js",
+    "test:pg": "node --env-file=.env.test node_modules/vitest/vitest.mjs run"
   },
   "engines": {
     "node": ">=20"

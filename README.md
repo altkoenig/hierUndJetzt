@@ -9,7 +9,9 @@ Darstellungsschicht und eine Modellierungsschicht hinzu.
 ```bash
 npm install
 npm run build
-npm test
+npm test          # gegen eingebettetes PGlite
+docker compose up -d
+npm run test:pg   # gegen PostgreSQL (URL aus .env.test), je Testdatei ein temporäres Schema
 ```
 
 ### Als MCP-Server in Claude Code / Claude Desktop
